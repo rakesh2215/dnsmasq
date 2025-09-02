@@ -1,0 +1,15 @@
+Package: dnsmasq
+Version: 2.91-r4
+Depends: libc, libubus20250102
+Source: feeds/base/openwrt-dnsmasq
+SourceName: dnsmasq
+License: GPL-2.0
+LicenseFiles: COPYING
+Section: net
+Require-User: dnsmasq=453:dnsmasq=453
+SourceDateEpoch: 1551631121
+URL: http://www.thekelleys.org.uk/dnsmasq/
+CPE-ID: cpe:/a:thekelleys:dnsmasq
+Architecture: aarch64_generic
+Installed-Size: 409600
+Description:  It is intended to provide coupled DNS and DHCP service to a LAN.

@@ -1,0 +1,22 @@
+#!/bin/sh
+ip=$2
+mac=$1
+hostname=$3
+PROG_WGET=$(which wget)
+gw_address=`/sbin/ifconfig br-lan | grep 'inet addr' | cut -d: -f2 | awk '{print $1}'`
+
+ps | grep $0 | grep $mac | grep $ip | grep -v $$ || cat /tmp/griggi.devices | grep $mac$ip
+if [ $? == 1 ]
+then
+  cmd="$PROG_WGET -O /dev/null http://`cat /etc/wifidog.conf | grep Hostname | grep -v \# |  awk '{print $2}'`/?gw_address=$gw_address&gw_port=2060&gw_id=`cat /etc/wifidog.conf | grep ^GatewayID | awk '{print $2}'`&mac=$mac&ip=$ip&url=griggi.com&ssid=griggi&hostname=$hostname"
+  logger "Logging $ip $mac $hostname in - $cmd"
+  $cmd &    
+  pid=$!
+  ( sleep 10; if [[ -e $pid ]]; then kill -9 $pid; fi; ) & 
+  killpid=$!
+  wait $pid
+  kill -9 $killpid
+  logger "logging output $?"
+else
+  logger "wget in progress or $ip $mac $hostname is already logged in. Doing nothing & exiting"
+fi
